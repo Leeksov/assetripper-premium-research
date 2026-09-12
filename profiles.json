@@ -1,0 +1,134 @@
+[
+  {
+    "id": "macos-arm64",
+    "platform": "macos",
+    "arch": "arm64",
+    "size": 161267640,
+    "sha256": "e7b8f8ad3fe12065670ac65f52bf615dfcbf549c7a6064a05df1ed4d80838f19",
+    "compile_time": "Mon Aug 24 18:56:21 UTC 2026",
+    "patches": [
+      {
+        "offset": 2953236,
+        "target": 2953876,
+        "before": "053f1695",
+        "after": "a0000014"
+      },
+      {
+        "offset": 2953940,
+        "target": 2953984,
+        "before": "07000014",
+        "after": "0b000014"
+      }
+    ]
+  },
+  {
+    "id": "macos-x64",
+    "platform": "macos",
+    "arch": "x64",
+    "size": 159911608,
+    "sha256": "f8bbe45b4edf3fb5abf7d1775d60aa45dad509069cdd55bb4cbd78e81adce8b0",
+    "compile_time": "Mon Aug 24 18:52:40 UTC 2026",
+    "patches": [
+      {
+        "offset": 2858781,
+        "target": 2859402,
+        "before": "e8ee8c7f03",
+        "after": "e968020000"
+      },
+      {
+        "offset": 2859458,
+        "target": 2859500,
+        "before": "eb17",
+        "after": "eb28"
+      }
+    ]
+  },
+  {
+    "id": "linux-arm64",
+    "platform": "linux",
+    "arch": "arm64",
+    "size": 168770112,
+    "sha256": "5e70e41bee27686aefb7f409ac0d9755e8cdffe5d975faacd770f97676a27dea",
+    "compile_time": "Mon Aug 24 18:50:52 UTC 2026",
+    "patches": [
+      {
+        "offset": 3692592,
+        "target": 3693240,
+        "before": "3eac1595",
+        "after": "a2000014"
+      },
+      {
+        "offset": 3693308,
+        "target": 3693352,
+        "before": "07000014",
+        "after": "0b000014"
+      }
+    ]
+  },
+  {
+    "id": "linux-x64",
+    "platform": "linux",
+    "arch": "x64",
+    "size": 153793696,
+    "sha256": "e2b3943427864b033e439ebf90993d45915942cfb4385ed3a0bab5852809e808",
+    "compile_time": "Mon Aug 24 18:51:42 UTC 2026",
+    "patches": [
+      {
+        "offset": 3596381,
+        "target": 3597002,
+        "before": "e88e917f03",
+        "after": "e968020000"
+      },
+      {
+        "offset": 3597058,
+        "target": 3597100,
+        "before": "eb17",
+        "after": "eb28"
+      }
+    ]
+  },
+  {
+    "id": "windows-arm64",
+    "platform": "windows",
+    "arch": "arm64",
+    "size": 154065920,
+    "sha256": "03ea20c6573628b2000c142820329ea3aa2b94bb48f87749244c7604ff863665",
+    "compile_time": "Mon Aug 24 19:00:33 UTC 2026",
+    "patches": [
+      {
+        "offset": 1409744,
+        "target": 1410392,
+        "before": "f65f1595",
+        "after": "a2000014"
+      },
+      {
+        "offset": 1410460,
+        "target": 1410504,
+        "before": "07000014",
+        "after": "0b000014"
+      }
+    ]
+  },
+  {
+    "id": "windows-x64",
+    "platform": "windows",
+    "arch": "x64",
+    "size": 139677184,
+    "sha256": "3f30d49f05d18e072ab50e2199a21d083370a38a3686b565f42fe880aa3c6055",
+    "compile_time": "Mon Aug 24 18:55:55 UTC 2026",
+    "patches": [
+      {
+        "offset": 1181959,
+        "target": 1182601,
+        "before": "e8f4bd6a03",
+        "after": "e97d020000"
+      },
+      {
+        "offset": 1182657,
+        "target": 1182699,
+        "before": "eb17",
+        "after": "eb28"
+      }
+    ]
+  }
+]

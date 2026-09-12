@@ -1,0 +1,89 @@
+{
+  "version": 2,
+  "checks": [
+    "six real binaries: patch copy and preserve original",
+    "2025/2027/2030 synthetic dates with 100ns precision",
+    "repeat patch rejected for original and changed dates",
+    "corrupt call/comparison/register/branch/target rejected",
+    "invalid DateTime rejected",
+    "ambiguous full context rejected",
+    "non-executable match ignored",
+    "existing output preserved",
+    "malformed headers rejected"
+  ],
+  "synthetic_variants_are_not_new_real_builds": true,
+  "binaries": [
+    {
+      "profile": "linux-arm64-masked-date-v2",
+      "input_sha256": "e8fe129d18967559f0a267ec043e6a88cf21d1e21c1bc57bd000e067f7b4a97a",
+      "branch_file_offset": "0x3721d4",
+      "before": "ab000054",
+      "after": "05000014",
+      "expiry_utc": "2026-06-07T00:00:00.0000000Z",
+      "expiry_ticks": 639163872000000000,
+      "output_sha256": "3f0f30c04611d16b11c7a3582aa3f290899306f16a3f315c9be1492cc1a30b81",
+      "signature": "not applicable",
+      "runtime_premium_verified": false
+    },
+    {
+      "profile": "windows-arm64-masked-date-v2",
+      "input_sha256": "0ccd683e7b33dcc78d65b80504b80e2e2df5239ee7ab2865b619c6df879a7b1d",
+      "branch_file_offset": "0x14a334",
+      "before": "ab000054",
+      "after": "05000014",
+      "expiry_utc": "2026-06-07T00:00:00.0000000Z",
+      "expiry_ticks": 639163872000000000,
+      "output_sha256": "474bee5b1f63d7c294bb9caceda2af7605cc77cfb01113a6699af2c1316eff54",
+      "signature": "Authenticode not preserved if present",
+      "runtime_premium_verified": false
+    },
+    {
+      "profile": "windows-x64-masked-date-v2",
+      "input_sha256": "712ee8d71b224a0f1eb9e29a8cf1a626de38a0024ca3616a6330efad9de559f6",
+      "branch_file_offset": "0x114be0",
+      "before": "7c0e",
+      "after": "eb0e",
+      "expiry_utc": "2026-06-07T00:00:00.0000000Z",
+      "expiry_ticks": 639163872000000000,
+      "output_sha256": "d8aac54860cfcbebf31eff7414d012260b8a4c4d51a719d6c85080db11ba13fc",
+      "signature": "Authenticode not preserved if present",
+      "runtime_premium_verified": false
+    },
+    {
+      "profile": "linux-x64-masked-date-v2",
+      "input_sha256": "9a37bdc6b7ae1998a9f1d941ade13bc55a75dc04123804dcc9d68196ba0aecac",
+      "branch_file_offset": "0x35dbaf",
+      "before": "7c0e",
+      "after": "eb0e",
+      "expiry_utc": "2026-06-07T00:00:00.0000000Z",
+      "expiry_ticks": 639163872000000000,
+      "output_sha256": "42a39702c2d360264c0fe703312494a1aaa35daba341b06408d15b4bfd53ace0",
+      "signature": "not applicable",
+      "runtime_premium_verified": false
+    },
+    {
+      "profile": "macos-x64-masked-date-v2",
+      "input_sha256": "39fa220003cd1ee5f00d6a782da9d660df4d480c5f3cda783fe6ae213d959d1c",
+      "branch_file_offset": "0x2abdef",
+      "before": "7c0e",
+      "after": "eb0e",
+      "expiry_utc": "2026-06-07T00:00:00.0000000Z",
+      "expiry_ticks": 639163872000000000,
+      "output_sha256": "f64d4412b474a3c605f0aab0d1caa4facc71c0d6c5c675354d37aa32d5fc4867",
+      "signature": "ad-hoc verified",
+      "runtime_premium_verified": false
+    },
+    {
+      "profile": "macos-arm64-masked-date-v2",
+      "input_sha256": "8cca5567458b3ab76730dd1e01d0a2e54d1bdda334bd16ac0a88f3e2ffaa2bdc",
+      "branch_file_offset": "0x2bec38",
+      "before": "ab000054",
+      "after": "05000014",
+      "expiry_utc": "2026-06-07T00:00:00.0000000Z",
+      "expiry_ticks": 639163872000000000,
+      "output_sha256": "eed9781fea16283f4085b1867dd1fd4ae9ee26e8f898434e34f6bf456821417b",
+      "signature": "ad-hoc verified",
+      "runtime_premium_verified": false
+    }
+  ]
+}

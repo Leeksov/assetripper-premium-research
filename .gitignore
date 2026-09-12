@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+build/
+release-assets/
+*.key
+*.id0
+*.id1
+*.id2
+*.i64
+*.nam
+*.til
+*.log

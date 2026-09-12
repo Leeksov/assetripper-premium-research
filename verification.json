@@ -1,0 +1,151 @@
+{
+  "binaries": [
+    {
+      "profile": "macos-arm64",
+      "input_sha256": "e7b8f8ad3fe12065670ac65f52bf615dfcbf549c7a6064a05df1ed4d80838f19",
+      "output_sha256": "4b59095f5ded90b3356d167ac1ea5c42b1d6c5fdca3a159ebcce9269e5fd9666",
+      "patches": [
+        {
+          "offset": 2953236,
+          "target": 2953876,
+          "before": "053f1695",
+          "after": "a0000014"
+        },
+        {
+          "offset": 2953940,
+          "target": 2953984,
+          "before": "07000014",
+          "after": "0b000014"
+        }
+      ],
+      "signature": "ad-hoc verified",
+      "static_checks": "passed",
+      "runtime_test": {
+        "title": "AssetRipper Premium",
+        "external_outbound_connections": "denied",
+        "key_file_present": false
+      }
+    },
+    {
+      "profile": "macos-x64",
+      "input_sha256": "f8bbe45b4edf3fb5abf7d1775d60aa45dad509069cdd55bb4cbd78e81adce8b0",
+      "output_sha256": "c18c0bed7ab3118bc07cef97b0d672de2027e7d09fc107d80ee4abfacc9b7eeb",
+      "patches": [
+        {
+          "offset": 2858781,
+          "target": 2859402,
+          "before": "e8ee8c7f03",
+          "after": "e968020000"
+        },
+        {
+          "offset": 2859458,
+          "target": 2859500,
+          "before": "eb17",
+          "after": "eb28"
+        }
+      ],
+      "signature": "ad-hoc verified",
+      "static_checks": "passed",
+      "runtime_test": {
+        "title": "AssetRipper Premium",
+        "external_outbound_connections": "denied",
+        "key_file_present": false
+      }
+    },
+    {
+      "profile": "linux-x64",
+      "input_sha256": "e2b3943427864b033e439ebf90993d45915942cfb4385ed3a0bab5852809e808",
+      "output_sha256": "0a6541ea7e153ef036514e2fdd9872822573d94dc23d5edeb74edbf514edd93b",
+      "patches": [
+        {
+          "offset": 3596381,
+          "target": 3597002,
+          "before": "e88e917f03",
+          "after": "e968020000"
+        },
+        {
+          "offset": 3597058,
+          "target": 3597100,
+          "before": "eb17",
+          "after": "eb28"
+        }
+      ],
+      "signature": "not applicable",
+      "static_checks": "passed",
+      "runtime_test": "not performed"
+    },
+    {
+      "profile": "linux-arm64",
+      "input_sha256": "5e70e41bee27686aefb7f409ac0d9755e8cdffe5d975faacd770f97676a27dea",
+      "output_sha256": "c0452dfdb7089231f92568a81f270a042ae9148609c9556d4feebcb1b5e9a06b",
+      "patches": [
+        {
+          "offset": 3692592,
+          "target": 3693240,
+          "before": "3eac1595",
+          "after": "a2000014"
+        },
+        {
+          "offset": 3693308,
+          "target": 3693352,
+          "before": "07000014",
+          "after": "0b000014"
+        }
+      ],
+      "signature": "not applicable",
+      "static_checks": "passed",
+      "runtime_test": "not performed"
+    },
+    {
+      "profile": "windows-x64",
+      "input_sha256": "3f30d49f05d18e072ab50e2199a21d083370a38a3686b565f42fe880aa3c6055",
+      "output_sha256": "b39c901a562bcbd64828e90f99cd9df743d2faf781c2d7e55e587c58000348f5",
+      "patches": [
+        {
+          "offset": 1181959,
+          "target": 1182601,
+          "before": "e8f4bd6a03",
+          "after": "e97d020000"
+        },
+        {
+          "offset": 1182657,
+          "target": 1182699,
+          "before": "eb17",
+          "after": "eb28"
+        }
+      ],
+      "signature": "Authenticode not preserved if present",
+      "static_checks": "passed",
+      "runtime_test": "not performed"
+    },
+    {
+      "profile": "windows-arm64",
+      "input_sha256": "03ea20c6573628b2000c142820329ea3aa2b94bb48f87749244c7604ff863665",
+      "output_sha256": "daf5160dd2f4e03ad468b14ae8550f2f232d7a724d571b21e7143f051dfe9328",
+      "patches": [
+        {
+          "offset": 1409744,
+          "target": 1410392,
+          "before": "f65f1595",
+          "after": "a2000014"
+        },
+        {
+          "offset": 1410460,
+          "target": 1410504,
+          "before": "07000014",
+          "after": "0b000014"
+        }
+      ],
+      "signature": "Authenticode not preserved if present",
+      "static_checks": "passed",
+      "runtime_test": "not performed"
+    }
+  ],
+  "macos_x64_original_control": {
+    "title": "AssetRipper Free",
+    "external_outbound_connections": "denied",
+    "key_file_present": false
+  },
+  "asset_export_tested": false,
+  "windows_linux_runtime_tested": false
+}
