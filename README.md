@@ -1,19 +1,19 @@
-# AssetRipper Premium: исследование и локальный запуск
+# AssetRipper Premium: research and local execution
 
-Материалы исследования двух схем активации AssetRipper Premium и патчеры для локальных копий. Основной патчер поддерживает шесть предоставленных сборок от **24 августа 2026 года**: Windows, Linux и macOS, архитектуры x64 и ARM64.
+Research on two AssetRipper Premium activation schemes and patchers for local copies. The main patcher supports six supplied builds dated **August 24, 2026**: Windows, Linux, and macOS on x64 and ARM64.
 
-## Содержимое
+## Contents
 
-- [Исследование активации](research/activation.md): порядок проверок, функция запуска, смещения и ограничения выводов.
-- [patch.py](patch.py) и [profiles.json](profiles.json): патчер новой активации с проверкой SHA-256.
-- [Инструкция патчера](PATCHER.md): запуск для каждой платформы.
-- [build_releases.py](build_releases.py): сборка всех шести дистрибутивов из оригинальных архивов.
-- [verification.json](verification.json): результаты статических проверок и запуска macOS.
-- [legacy](legacy/): предыдущий патчер проверки срока сборки с маской даты.
+- [Activation research](research/activation.md): check sequence, startup function, offsets, and limits of the findings.
+- [patch.py](patch.py) and [profiles.json](profiles.json): patcher for the newer activation scheme, with SHA-256 verification.
+- [Patcher guide](PATCHER.md): instructions for each platform.
+- [build_releases.py](build_releases.py): builds all six distributions from the original archives.
+- [verification.json](verification.json): static verification and macOS runtime results.
+- [legacy](legacy/): earlier build-expiration patcher with a masked date.
 
-## Патч одного файла
+## Patch a single file
 
-Python 3.9+, без сторонних зависимостей. Распакуйте исходный архив; создавайте выходную копию рядом с оригиналом, чтобы библиотеки были доступны.
+Requires Python 3.9+ and no third-party dependencies. Extract the original archive and place the output copy beside the original executable so its libraries remain available.
 
 ```sh
 python3 patch.py --list
@@ -21,13 +21,13 @@ python3 patch.py /path/AssetRipper.GUI.Premium
 python3 patch.py /path/AssetRipper.GUI.Premium --output /path/AssetRipper.GUI.Premium.offline --sign
 ```
 
-`--sign` используется только для macOS-файлов на macOS-хосте. Для Linux уберите эту опцию. На Windows используйте `py -3` и имя `AssetRipper.GUI.Premium.exe`. Без `--output` выполняется только проверка.
+Use `--sign` only for macOS files on a macOS host. Omit it for Linux. On Windows, use `py -3` and the filename `AssetRipper.GUI.Premium.exe`. Without `--output`, the script only inspects the file.
 
-Оригиналы не изменяются. Неизвестные или уже изменённые бинарники отклоняются. При другой сборке нужно обновить профиль после анализа; новая серверная активация не ищется универсальной сигнатурой.
+The originals are not changed. Unknown or already modified binaries are rejected. A different build requires a new profile after analysis; the newer server-based activation is not located through a universal signature.
 
-## Сборка релизных архивов
+## Build release archives
 
-На macOS (для переподписи обеих macOS-версий):
+On macOS, so both macOS versions can be signed again:
 
 ```sh
 python3 build_releases.py \
@@ -36,16 +36,16 @@ python3 build_releases.py \
   --output release-assets
 ```
 
-Ожидаются `AssetRipper_mac_x64.tar.xz`, `AssetRipper_linux_x64.tar.xz`, `AssetRipper_linux_arm64.tar.xz`, `AssetRipper_win_x64.zip`, `AssetRipper_win_arm64.zip` и распакованный оригинальный macOS ARM64. Выходная папка должна быть пустой.
+The input must include `AssetRipper_mac_x64.tar.xz`, `AssetRipper_linux_x64.tar.xz`, `AssetRipper_linux_arm64.tar.xz`, `AssetRipper_win_x64.zip`, `AssetRipper_win_arm64.zip`, and the extracted original macOS ARM64 directory. The output directory must be empty.
 
-Архивы содержат бинарник под исходным именем, четыре штатные библиотеки, дату сборки и отчёт патча. Создаются также `manifest.json` и `SHA256SUMS.txt`. macOS/Linux упаковываются в TAR.GZ с правами исполнения, Windows — в ZIP. Файлы ключей, логи, базы IDA и настройки пользователя не включаются.
+Each archive contains the executable under its original name, four standard libraries, the build date, and a patch report. The build also creates `manifest.json` and `SHA256SUMS.txt`. macOS and Linux outputs use TAR.GZ with executable permissions; Windows outputs use ZIP. Key files, logs, IDA databases, and user settings are excluded.
 
-## Проверка
+## Verification
 
 ```sh
 python3 -m unittest discover -s tests -v
 ```
 
-На всех шести исходных файлах проверены байты и назначения переходов. macOS ARM64 и x64 запущены без ключа с заблокированными внешними соединениями: интерфейс показывает Premium; исходники в контрольных проверках показывали Free. Windows и Linux проверены статически. Экспорт ассетов не тестировался.
+The bytes and branch destinations were checked for all six original files. The macOS ARM64 and x64 builds were launched without a key and with external connections blocked: the interface showed Premium, while the originals showed Free in control tests. Windows and Linux were checked statically. Asset export was not tested.
 
-Патч исключает запрос активации из исследованного пути запуска; остальные сетевые функции приложения не изменяются.
+The patch omits the activation request from the analyzed startup path; other network functionality is unchanged.
